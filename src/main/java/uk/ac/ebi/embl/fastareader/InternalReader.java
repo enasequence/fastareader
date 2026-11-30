@@ -70,7 +70,8 @@ class InternalReader implements AutoCloseable {
         int expect = (int) Math.min(remain, 1_000_000L);
         StringBuilder sb = new StringBuilder(expect);
 
-        ByteBuffer buf = ByteBuffer.allocateDirect(BUFFER_SIZE);
+        // Buffer is the size of the slice, or BUFFER_SIZE if the slice is larger.
+        ByteBuffer buf = ByteBuffer.allocate((int) Math.min(remain, BUFFER_SIZE));
         while (remain > 0) {
             buf.clear();
             int want = (int) Math.min(buf.capacity(), remain);
